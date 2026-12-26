@@ -26,7 +26,9 @@ if (env.nodeEnv === 'development') {
 }
 
 app.use('/api', apiRoutes);
-
+app.get('/', (req, res) => {
+  res.json({ success: true, message: '3W Social API is running' });
+});
 app.use(notFound);
 app.use(errorHandler);
 
